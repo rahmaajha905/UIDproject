@@ -62,7 +62,7 @@
     <input type="text" id="end" placeholder="Contoh: Curug Cimahi">
 
     <label>Kendaraan:</label>
-    <select id="vehicle">
+    <select title="test" id="vehicle">
         <option value="driving-car">Mobil</option>
         <option value="cycling-regular">Motor</option>
         <option value="foot-walking">Jalan Kaki</option>
@@ -79,7 +79,7 @@
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
-// Inisialisasi peta
+
 const map = L.map("map").setView([-6.84, 107.58], 12);
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
