@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBBGO - Kenapa Memilih Bandung Barat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0d9488;
+            --secondary-color: #14b8a6;
+            --dark-color: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== HEADER STYLING ========== */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .navbar-brand .text-visit {
+            color: #f59e0b;
+        }
+
+        .navbar-brand .text-bandung {
+            color: var(--primary-color);
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item {
+            padding: 0.7rem 1.5rem;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f0fdfa;
+            color: var(--primary-color);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        /* ========== HERO SECTION WITH SLIDER ========== */
+        .hero-slider-section {
+            padding: 4rem 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .hero-slider {
+            flex: 1;
+            position: relative;
+        }
+
+        /* Carousel Styling */
+        .carousel {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .carousel-inner {
+            border-radius: 20px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        /* Carousel Indicators Custom */
+        .carousel-indicators {
+            margin-bottom: 1.5rem;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            border: none;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+
+        .carousel-indicators .active {
+            background-color: #ffffff;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Carousel Controls Custom */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .carousel:hover .carousel-control-prev,
+        .carousel:hover .carousel-control-next {
+            opacity: 1;
+        }
+
+        .carousel-control-prev {
+            left: 20px;
+        }
+
+        .carousel-control-next {
+            right: 20px;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            -webkit-mask-size: 100%;
+            mask-size: 100%;
+        }
+
+        /* ========== FOOTER STYLING ========== */
+        footer {
+            background: var(--dark-color);
+            color: #ffffff;
+            padding: 3rem 0 1rem;
+            margin-top: auto;
+        }
+
+        footer h5 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        footer p, footer a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.95rem;
+            line-height: 2;
+        }
+
+        footer a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+            transition: all 0.3s;
+        }
+
+        footer .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        footer .social-icons a:hover {
+            background: var(--primary-color);
+            color: #ffffff;
+            transform: translateY(-3px);
+            padding-left: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .carousel-item img {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .carousel-item img {
+                height: 280px;
+            }
+
+            footer {
+                text-align: center;
+            }
+
+            footer .social-icons {
+                justify-content: center;
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="text-visit">KBBGO</span> 
+                <span class="text-bandung">BANDUNG BARAT</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#beranda">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#wisata">Wisata</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Informasi
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#tentang"><i class="fas fa-info-circle me-2"></i> Tentang KBBGO</a></li>
+                            <li><a class="dropdown-item" href="#umkm"><i class="fas fa-store me-2"></i> Informasi UMKM</a></li>
+                            <li><a class="dropdown-item" href="#kendaraan"><i class="fas fa-car me-2"></i> Informasi Kendaraan</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#kontak"><i class="fas fa-envelope me-2"></i> Kontak</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#event">Event</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#berita">Berita & Media</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#promo">Promo</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <section class="hero-slider-section">
+            <div class="container">
+                <div class="hero-content">
+                    <!-- Text Content (Left Side) -->
+                    <div class="hero-text">
+                        <h1>Kenapa memilih destinasi Bandung Barat?</h1>
+                        <p>Kunjungi dan nikmati keindahan wisata yang ada di Kabupaten Bandung Barat bersama keluarga dengan keindahan alam yang akan membuat liburan anda berkesan.</p>
+                    </div>
+
+                    <!-- Image Slider (Right Side) -->
+                    <div class="hero-slider">
+                        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <!-- Indicators -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                            </div>
+
+                            <!-- Slides -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="c:\Users\HYPE\Downloads\sumbingg.jpg" alt="Curug Cimahi">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="c:\Users\HYPE\Downloads\ciremai.jpg" alt="Orchid Forest">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="c:\Users\HYPE\Downloads\bcsumbing.jpg" alt="Floating Market">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="c:\Users\HYPE\Downloads\t.perahu.webp" alt="Tangkuban Perahu">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="c:\Users\HYPE\Downloads\download1.webp" alt="Farmhouse Lembang">
+                                </div>
+                            </div>
+
+                            <!-- Controls -->
+                            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Kolom 1: Tentang -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-mountain me-2"></i> Visit Bandung Barat</h5>
+                    <p>Portal resmi pariwisata Kabupaten Bandung Barat. Temukan destinasi wisata, kuliner, dan budaya terbaik di Bandung Barat.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Link Cepat -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-link me-2"></i> Link Cepat</h5>
+                    <p><a href="#beranda">Beranda</a></p>
+                    <p><a href="#wisata">Destinasi Wisata</a></p>
+                    <p><a href="#event">Event & Festival</a></p>
+                    <p><a href="#berita">Berita Terkini</a></p>
+                    <p><a href="#promo">Promo Spesial</a></p>
+                </div>
+
+                <!-- Kolom 3: Informasi -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-info-circle me-2"></i> Informasi</h5>
+                    <p><a href="#tentang">Tentang Kami</a></p>
+                    <p><a href="#umkm">UMKM Lokal</a></p>
+                    <p><a href="#kendaraan">Info Kendaraan</a></p>
+                    <p><a href="#kebijakan">Kebijakan Privasi</a></p>
+                    <p><a href="#syarat">Syarat & Ketentuan</a></p>
+                </div>
+
+                <!-- Kolom 4: Kontak -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="fas fa-envelope me-2"></i> Hubungi Kami</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Jl. Raya Batujajar No. 69<br>Kabupaten Bandung Barat, Jawa Barat</p>
+                    <p><i class="fas fa-phone me-2"></i> (62) 666 777 999</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@Kelompok4.id</p>
+                    <p><i class="fas fa-clock me-2"></i> Senin - Jumat: 08.00 - 16.00 WIB</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2025 Kelompok 5. All Rights Reserved. | Developed with <i class="fas fa-heart text-danger"></i> for Tourism</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
